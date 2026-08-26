@@ -52,3 +52,30 @@ export function createPageMetadata(title: string, description: string, path: str
     },
   };
 }
+
+export function createGuideMetadata(
+  title: string,
+  description: string,
+  path: string,
+  datePublished: string,
+): Metadata {
+  const canonical = absoluteUrl(path);
+
+  return {
+    title,
+    description,
+    alternates: { canonical },
+    robots: { index: true, follow: true },
+    openGraph: {
+      type: "article",
+      locale: "en_US",
+      siteName: site.name,
+      title: `${title} | ${site.name}`,
+      description,
+      url: canonical,
+      publishedTime: datePublished,
+      modifiedTime: datePublished,
+      images: [socialImage],
+    },
+  };
+}

@@ -103,3 +103,26 @@ export function itemListSchema(services: StorageService[]) {
     })),
   };
 }
+
+export function articleSchema(opts: {
+  path: string;
+  name: string;
+  description: string;
+  datePublished: string;
+  dateModified?: string;
+}) {
+  const pageUrl = absoluteUrl(opts.path);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": `${pageUrl}#article`,
+    headline: opts.name,
+    description: opts.description,
+    datePublished: opts.datePublished,
+    dateModified: opts.dateModified ?? opts.datePublished,
+    mainEntityOfPage: { "@id": `${pageUrl}#webpage` },
+    author: { "@id": organizationId },
+    publisher: { "@id": organizationId },
+    url: pageUrl,
+  };
+}
