@@ -1,3 +1,4 @@
+import { HolidayHours } from "@/components/holiday-hours";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
@@ -41,6 +42,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
       <body>
         <a className="skip-link" href="#main-content">Skip to content</a>
+        <HolidayHours />
         <Header />
         <main id="main-content">{children}</main>
         <Footer />
