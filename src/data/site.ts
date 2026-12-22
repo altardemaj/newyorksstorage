@@ -8,7 +8,7 @@ export const site = {
   email: "info@newyorksstorage.com",
   address: { street: "234 East 121st Street", city: "New York", region: "NY", postalCode: "10035" },
   hours: "Monday–Saturday, 8:00 a.m.–5:30 p.m.",
-  customerPortalUrl: "https://ecom3.quikstor.com/new_york_s_storage/login",
+  customerPortalUrl: "https://portal.quikstor.com/en/LVL/NYSS",
 } as const;
 
 export const navigation = [
